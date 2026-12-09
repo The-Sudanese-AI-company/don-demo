@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donn — Creator Roster</title>
+  <meta name="description" content="Find Instagram creators with a Saudi audience, compare their reach and send a campaign request through Donn.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%231a1a22%27/%3E%3Cpath d=%27M6 22 16 9l10 13z%27 fill=%27%23a3242b%27/%3E%3Cpath d=%27M16 13l3 4-3 4-3-4z%27 fill=%27%23dfa42a%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css?v=15">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to creators</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="#/" class="logo" aria-label="Donn home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-word">Donn</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/" data-nav="catalogue">Creators</a>
+        <a href="#how" data-nav="how">How it works</a>
+      </nav>
+      <div class="header-actions">
+        <div id="authArea" class="auth-area"></div>
+        <a href="#/request" class="shortlist-link" id="shortlistLink">
+          Shortlist <span class="pill" id="shortlistCount">0</span>
+        </a>
+      </div>
+    </div>
+    <div class="sadu" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- CATALOGUE VIEW -->
+    <section id="view-catalogue" class="view">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <h1>Book creators for your next campaign in Saudi Arabia.</h1>
+          <p class="lede">See how many of each creator's followers are in Saudi Arabia, compare engagement and prices in riyals, and shortlist <strong id="heroCount">200+</strong> Instagram creators. Donn handles the booking.</p>
+          <label class="search" for="q">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Search by name, handle or topic, e.g. coffee, abaya, Riyadh" autocomplete="off">
+          </label>
+        </div>
+        <div class="hero-faces" id="heroFaces" aria-hidden="true"></div>
+      </div>
+
+      <div class="wrap catalogue">
+        <aside class="filters" id="filters" aria-label="Filters">
+          <div class="filters-head">
+            <h2>Filters</h2>
+            <button class="link-btn" id="resetFilters" type="button">Clear all</button>
+            <button class="icon-btn close-filters" id="closeFilters" type="button" aria-label="Close filters">
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+
+          <fieldset>
+            <legend>Category</legend>
+            <div class="chips" id="catChips"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Followers in Saudi Arabia</legend>
+            <div class="seg wrap-seg" id="saSeg" role="radiogroup">
+              <button type="button" data-v="0" aria-pressed="true">Any</button>
+              <button type="button" data-v="10" aria-pressed="false">10%+</button>
+              <button type="button" data-v="20" aria-pressed="false">20%+</button>
+              <button type="button" data-v="30" aria-pressed="false">30%+</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Audience size</legend>
+            <div class="tiers" id="tierList"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Creator gender</legend>
+            <div class="seg" id="genderSeg" role="radiogroup">
+              <button type="button" data-v="" aria-pressed="true">Any</button>
+              <button type="button" data-v="female" aria-pressed="false">Female</button>
+              <button type="button" data-v="male" aria-pressed="false">Male</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Minimum engagement rate</legend>
+            <div class="range-row">
+              <input type="range" id="minEr" min="0" max="10" step="0.5" value="0" aria-describedby="minErOut">
+              <output id="minErOut">Any</output>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Creator based in</legend>
+            <select id="country"><option value="">All countries</option></select>
+          </fieldset>
+
+          <fieldset>
+            <legend>Collection</legend>
+            <select id="collection"><option value="">All collections</option></select>
+          </fieldset>
+
+          <label class="check">
+            <input type="checkbox" id="verified"> Verified accounts only
+          </label>
+          <label class="check" id="mawthooqRow" hidden>
+            <input type="checkbox" id="mawthooq"> Mawthooq licence on file
+          </label>
+          <button class="btn primary wide show-results" id="applyFilters" type="button">Show creators</button>
+        </aside>
+
+        <div class="results">
+          <div class="toolbar">
+            <button class="btn ghost filters-toggle" id="openFilters" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              Filters <span class="pill" id="activeFilterCount" hidden>0</span>
+            </button>
+            <p class="count" id="resultCount" aria-live="polite"></p>
+            <div class="toolbar-right">
+              <label class="sort">
+                <span class="sr">Sort by</span>
+                <select id="sort">
+                  <option value="saudi">Most followers in Saudi Arabia</option>
+                  <option value="followers">Most followers overall</option>
+                  <option value="er">Highest engagement</option>
+                  <option value="reels">Most reel views</option>
+                  <option value="growth">Fastest growing</option>
+                  <option value="price">Lowest rate</option>
+                </select>
+              </label>
+              <div class="seg view-toggle" role="group" aria-label="Layout">
+                <button type="button" data-view="grid" aria-pressed="true" title="Card view">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
+                  <span class="sr">Cards</span>
+                </button>
+                <button type="button" data-view="table" aria-pressed="false" title="Table view">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                  <span class="sr">Table</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="grid" class="grid"></div>
+          <div id="tableWrap" class="table-wrap" hidden></div>
+          <div id="empty" class="empty" hidden>
+            <h3>No creators match these filters</h3>
+            <p>Try a lower Saudi audience share, a lower engagement rate or a wider audience size.</p>
+            <button class="btn" type="button" id="emptyReset">Clear filters</button>
+          </div>
+          <div class="more-row"><button class="btn ghost" id="showMore" type="button" hidden>Show more creators</button></div>
+        </div>
+      </div>
+
+      <section class="how" id="how" aria-labelledby="howTitle">
+        <div class="wrap">
+          <h2 id="howTitle">How booking works</h2>
+          <ol class="steps">
+            <li><h3>Shortlist creators</h3><p>Filter by category, audience size and engagement. Add anyone who fits to your shortlist.</p></li>
+            <li><h3>Tell us about the campaign</h3><p>Choose stories, posts or reels for each creator and share your brief and budget.</p></li>
+            <li><h3>Donn confirms the booking</h3><p>We check availability and each creator's Mawthooq advertising licence, agree final rates and send you a quote within two working days.</p></li>
+          </ol>
+        </div>
+      </section>
+    </section>
+
+    <!-- REQUEST VIEW -->
+    <section id="view-request" class="view" hidden>
+      <div class="wrap request">
+        <a href="#/" class="back">Back to creators</a>
+        <h1>Campaign request</h1>
+        <p class="lede">Review your shortlist, choose deliverables and send the brief to Donn. Nothing is charged at this step.</p>
+        <div class="request-grid">
+          <div>
+            <h2 class="h-sec">Your shortlist</h2>
+            <div id="shortlistItems" class="sl-items"></div>
+          </div>
+          <form id="requestForm" class="form" novalidate>
+            <div class="notice" id="requestNotice" hidden></div>
+            <h2 class="h-sec">Your business</h2>
+            <div class="form-row two">
+              <label>Business name<input name="business" required autocomplete="organization"></label>
+              <label>Industry
+                <select name="industry" required>
+                  <option value="">Choose one</option>
+                  <option>Restaurant or café</option><option>Fashion and abayas</option><option>Beauty and cosmetics</option>
+                  <option>Retail or e-commerce</option><option>Travel and hospitality</option><option>Automotive</option>
+                  <option>Health and fitness</option><option>Other</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row two">
+              <label>Your name<input name="contact" required autocomplete="name"></label>
+              <label>WhatsApp or phone<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+966 5x xxx xxxx"></label>
+            </div>
+            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+
+            <h2 class="h-sec">Campaign</h2>
+            <div class="form-row two">
+              <label>Start date<input name="start" type="date" required></label>
+              <label>Budget
+                <select name="budget" id="budgetSelect" required></select>
+              </label>
+            </div>
+            <label>Brief<textarea name="brief" rows="5" required placeholder="What are you promoting, and what should creators say or show?"></textarea></label>
+
+            <div class="summary" id="requestSummary"></div>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button class="btn primary wide" type="submit" id="requestSubmit">Send request to Donn</button>
+            <p class="fine">Rates are indicative and exclude VAT. Donn confirms final pricing and each creator's Mawthooq licence before booking.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SENT VIEW -->
+    <section id="view-sent" class="view" hidden>
+      <div class="wrap sent">
+        <div class="sadu small" aria-hidden="true"></div>
+        <h1>Request sent</h1>
+        <p class="lede" id="sentText"></p>
+        <div class="sent-actions">
+          <a class="btn primary" href="#/account">Track this request</a>
+          <a class="btn ghost" href="#/">Browse more creators</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGN IN -->
+    <section id="view-login" class="view" hidden>
+      <div class="wrap auth">
+        <div class="auth-card">
+          <div class="sadu small" aria-hidden="true"></div>
+          <h1>Sign in</h1>
+          <p class="lede" id="loginLede">Sign in to send campaign requests and track their status.</p>
+          <form id="loginForm" class="form plain" novalidate>
+            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+            <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+            <p class="form-error" id="loginError" role="alert" hidden></p>
+            <button class="btn primary wide" type="submit">Sign in</button>
+          </form>
+          <p class="auth-switch">New to Donn? <a href="#/signup">Create a business account</a></p>
+          <div class="demo-accounts">
+            <h2>Demo accounts</h2>
+            <p>Use one of these to try each role.</p>
+            <div class="demo-buttons">
+              <button class="btn ghost" type="button" data-demo="business">Sign in as a business</button>
+              <button class="btn ghost" type="button" data-demo="admin">Sign in as admin</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGN UP -->
+    <section id="view-signup" class="view" hidden>
+      <div class="wrap auth">
+        <div class="auth-card">
+          <div class="sadu small" aria-hidden="true"></div>
+          <h1>Create a business account</h1>
+          <p class="lede">Send requests to Donn and follow every quote in one place.</p>
+          <form id="signupForm" class="form plain" novalidate>
+            <div class="form-row two">
+              <label>Your name<input name="name" required autocomplete="name"></label>
+              <label>Business name<input name="business" required autocomplete="organization"></label>
+            </div>
+            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+            <label>WhatsApp or phone<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+966 5x xxx xxxx"></label>
+            <label>Password<input name="password" type="password" required minlength="6" autocomplete="new-password"><small class="hint">At least 6 characters</small></label>
+            <p class="form-error" id="signupError" role="alert" hidden></p>
+            <button class="btn primary wide" type="submit">Create account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#/login">Sign in</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS ACCOUNT -->
+    <section id="view-account" class="view" hidden>
+      <div class="wrap account" id="accountBody"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view" hidden>
+      <div class="admin-shell">
+        <nav class="admin-nav" aria-label="Admin">
+          <p class="admin-badge">Admin</p>
+          <a href="#/admin" data-admin-nav="dashboard">Dashboard</a>
+          <a href="#/admin/requests" data-admin-nav="requests">Requests <span class="pill" id="adminNewCount" hidden></span></a>
+          <a href="#/admin/creators" data-admin-nav="creators">Creators</a>
+          <a href="#/admin/users" data-admin-nav="users">Users</a>
+          <a href="#/admin/settings" data-admin-nav="settings">Settings</a>
+          <a href="#/" class="admin-exit">View public site</a>
+        </nav>
+        <div class="admin-main" id="adminMain"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Creator drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close profile">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <!-- Shortlist tray -->
+  <div class="tray" id="tray" hidden>
+    <div class="wrap tray-row">
+      <div class="tray-faces" id="trayFaces"></div>
+      <p class="tray-text" id="trayText"></p>
+      <a class="btn primary" href="#/request">Review and send</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confirm dialog (replaces window.confirm) -->
+  <dialog id="confirmDialog" class="dialog small">
+    <form method="dialog">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmText"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button class="btn primary" value="ok" id="confirmOk">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- General modal used by admin forms -->
+  <dialog id="modal" class="dialog">
+    <div id="modalBody"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span class="logo-word small">Donn</span>
+      <p>Demo build. Accounts and requests are saved in this browser only. Creator data is a sample from two shared lists.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js?v=15"></script>
+  <script src="js/core.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
+  <script src="js/admin.js?v=15"></script>
+</body>
+</html>
